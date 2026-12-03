@@ -1,0 +1,861 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "crs": "EPSG:4326 (WGS84)",
+    "proyeksi_analisis": "EPSG:32647 (UTM Zona 47N)",
+    "transformasi_datum": "EPSG:4238 (ID74 / GRS67) -> EPSG:4326 (WGS84)",
+    "total_fitur": 18,
+    "jumlah_pipa_lama_tertransformasi": 10,
+    "jumlah_pipa_baru_wgs84": 8,
+    "total_panjang_utm_m": 68317.05,
+    "rata_rata_pergeseran_datum_m": 24.98,
+    "toleransi_snapping_m": 0.5,
+    "jumlah_simpul_diselaraskan": 0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-001",
+        "nama_ruas": "Transmisi Jl. Sunggal (IPA Sunggal - Reservoir Sunggal)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 600,
+        "material": "Steel / Baja",
+        "h_elipsoid_m": 19.869,
+        "elevasi_elipsoid_m": 19.869,
+        "undulasi_geoid_m": -11.731,
+        "h_hulu_m": 32.8,
+        "h_hilir_m": 30.4,
+        "elevasi_ortometrik_m": 31.6,
+        "status": "Aktif",
+        "kecamatan": "Medan Sunggal",
+        "pergeseran_datum_m": 24.97,
+        "elevasi_hulu_m": 44.531,
+        "elevasi_hilir_m": 42.131,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 1737.28
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6135,
+            3.5785
+          ],
+          [
+            98.6178,
+            3.5806
+          ],
+          [
+            98.6226,
+            3.5832
+          ],
+          [
+            98.6275,
+            3.5855
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-002",
+        "nama_ruas": "Transmisi Jl. Gatot Subroto Barat (Reservoir Sunggal - Sei Sikambing)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 500,
+        "material": "Besi Tuang (CI)",
+        "h_elipsoid_m": 16.136,
+        "elevasi_elipsoid_m": 16.136,
+        "undulasi_geoid_m": -11.764,
+        "h_hulu_m": 30.4,
+        "h_hilir_m": 25.4,
+        "elevasi_ortometrik_m": 27.9,
+        "status": "Aktif",
+        "kecamatan": "Medan Sunggal",
+        "pergeseran_datum_m": 24.98,
+        "elevasi_hulu_m": 42.164,
+        "elevasi_hilir_m": 37.164,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 2627.95
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6275,
+            3.5855
+          ],
+          [
+            98.6348,
+            3.5876
+          ],
+          [
+            98.6428,
+            3.5896
+          ],
+          [
+            98.6505,
+            3.591
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-003",
+        "nama_ruas": "Distribusi Jl. Iskandar Muda (Medan Baru - Pompa Petisah)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 350,
+        "material": "Besi Tuang (CI)",
+        "h_elipsoid_m": 13.095,
+        "elevasi_elipsoid_m": 13.095,
+        "undulasi_geoid_m": -11.755,
+        "h_hulu_m": 26.5,
+        "h_hilir_m": 23.2,
+        "elevasi_ortometrik_m": 24.85,
+        "status": "Rehabilitasi",
+        "kecamatan": "Medan Baru",
+        "pergeseran_datum_m": 24.98,
+        "elevasi_hulu_m": 38.255,
+        "elevasi_hilir_m": 34.955,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 2214.78
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6602,
+            3.5742
+          ],
+          [
+            98.6618,
+            3.5812
+          ],
+          [
+            98.6636,
+            3.5878
+          ],
+          [
+            98.6655,
+            3.5935
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-004",
+        "nama_ruas": "Transmisi Jl. Jamin Ginting (Simpang Pos Padang Bulan - Medan Baru)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 450,
+        "material": "Besi Tuang (CI)",
+        "h_elipsoid_m": 17.189,
+        "elevasi_elipsoid_m": 17.189,
+        "undulasi_geoid_m": -11.661,
+        "h_hulu_m": 31.2,
+        "h_hilir_m": 26.5,
+        "elevasi_ortometrik_m": 28.85,
+        "status": "Aktif",
+        "kecamatan": "Medan Baru",
+        "pergeseran_datum_m": 24.98,
+        "elevasi_hulu_m": 42.861,
+        "elevasi_hilir_m": 38.161,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 2856.7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6575,
+            3.5485
+          ],
+          [
+            98.6584,
+            3.5568
+          ],
+          [
+            98.6594,
+            3.5655
+          ],
+          [
+            98.6602,
+            3.5742
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-005",
+        "nama_ruas": "Distribusi Jl. AH Nasution (Simpang Pos - Simpang Kampung Baru)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 400,
+        "material": "Asbes Semen (ACP)",
+        "h_elipsoid_m": 17.87,
+        "elevasi_elipsoid_m": 17.87,
+        "undulasi_geoid_m": -11.63,
+        "h_hulu_m": 31.2,
+        "h_hilir_m": 27.8,
+        "elevasi_ortometrik_m": 29.5,
+        "status": "Prioritas Penggantian",
+        "kecamatan": "Medan Johor",
+        "pergeseran_datum_m": 24.99,
+        "elevasi_hulu_m": 42.83,
+        "elevasi_hilir_m": 39.43,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 3126.43
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6575,
+            3.5485
+          ],
+          [
+            98.6668,
+            3.5512
+          ],
+          [
+            98.6758,
+            3.5539
+          ],
+          [
+            98.6845,
+            3.5565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-006",
+        "nama_ruas": "Transmisi Jl. Brigjen Katamso Selatan (IPA Deli Tua - Kampung Baru)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 500,
+        "material": "Steel / Baja",
+        "h_elipsoid_m": 23.082,
+        "elevasi_elipsoid_m": 23.082,
+        "undulasi_geoid_m": -11.568,
+        "h_hulu_m": 41.5,
+        "h_hilir_m": 27.8,
+        "elevasi_ortometrik_m": 34.65,
+        "status": "Aktif",
+        "kecamatan": "Medan Johor",
+        "pergeseran_datum_m": 24.99,
+        "elevasi_hulu_m": 53.068,
+        "elevasi_hilir_m": 39.368,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 4456.72
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6795,
+            3.5165
+          ],
+          [
+            98.6812,
+            3.5295
+          ],
+          [
+            98.6831,
+            3.543
+          ],
+          [
+            98.6845,
+            3.5565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-007",
+        "nama_ruas": "Transmisi Jl. Sisingamangaraja (Reservoir Amplas - Menara Air Tirtanadi)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 450,
+        "material": "Besi Tuang (CI)",
+        "h_elipsoid_m": 13.85,
+        "elevasi_elipsoid_m": 13.85,
+        "undulasi_geoid_m": -11.7,
+        "h_hulu_m": 28.5,
+        "h_hilir_m": 22.6,
+        "elevasi_ortometrik_m": 25.55,
+        "status": "Rehabilitasi",
+        "kecamatan": "Medan Kota",
+        "pergeseran_datum_m": 24.99,
+        "elevasi_hulu_m": 40.2,
+        "elevasi_hilir_m": 34.3,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 5708.77
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.705,
+            3.5425
+          ],
+          [
+            98.6982,
+            3.5572
+          ],
+          [
+            98.6908,
+            3.5715
+          ],
+          [
+            98.6852,
+            3.5808
+          ],
+          [
+            98.6808,
+            3.588
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-008",
+        "nama_ruas": "Distribusi Jl. Prof. HM Yamin (Menara Air Tirtanadi - Simpang Aksara)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 300,
+        "material": "Asbes Semen (ACP)",
+        "h_elipsoid_m": 9.296,
+        "elevasi_elipsoid_m": 9.296,
+        "undulasi_geoid_m": -11.804,
+        "h_hulu_m": 22.6,
+        "h_hilir_m": 19.6,
+        "elevasi_ortometrik_m": 21.1,
+        "status": "Prioritas Penggantian",
+        "kecamatan": "Medan Perjuangan",
+        "pergeseran_datum_m": 24.99,
+        "elevasi_hulu_m": 34.404,
+        "elevasi_hilir_m": 31.404,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 3024.37
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6808,
+            3.588
+          ],
+          [
+            98.6882,
+            3.5918
+          ],
+          [
+            98.6968,
+            3.5956
+          ],
+          [
+            98.7055,
+            3.5995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-009",
+        "nama_ruas": "Distribusi Jl. Krakatau (Simpang Aksara - Pompa Pulo Brayan)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 250,
+        "material": "Asbes Semen (ACP)",
+        "h_elipsoid_m": 6.327,
+        "elevasi_elipsoid_m": 6.327,
+        "undulasi_geoid_m": -11.873,
+        "h_hulu_m": 19.6,
+        "h_hilir_m": 16.8,
+        "elevasi_ortometrik_m": 18.2,
+        "status": "Prioritas Penggantian",
+        "kecamatan": "Medan Timur",
+        "pergeseran_datum_m": 24.99,
+        "elevasi_hulu_m": 31.473,
+        "elevasi_hilir_m": 28.673,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 3904.53
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.7055,
+            3.5995
+          ],
+          [
+            98.6962,
+            3.6072
+          ],
+          [
+            98.6868,
+            3.6148
+          ],
+          [
+            98.678,
+            3.6215
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-010",
+        "nama_ruas": "Distribusi Jl. Yos Sudarso Selatan (Pompa Petisah - Pompa Pulo Brayan)",
+        "era_data": "1990-an (Tertransformasi)",
+        "datum_asal": "ID74 (EPSG:4238)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 350,
+        "material": "Besi Tuang (CI)",
+        "h_elipsoid_m": 8.148,
+        "elevasi_elipsoid_m": 8.148,
+        "undulasi_geoid_m": -11.852,
+        "h_hulu_m": 23.2,
+        "h_hilir_m": 16.8,
+        "elevasi_ortometrik_m": 20.0,
+        "status": "Rehabilitasi",
+        "kecamatan": "Medan Barat",
+        "pergeseran_datum_m": 24.98,
+        "elevasi_hulu_m": 35.052,
+        "elevasi_hilir_m": 28.652,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 3398.92
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6655,
+            3.5935
+          ],
+          [
+            98.6705,
+            3.6025
+          ],
+          [
+            98.6745,
+            3.6122
+          ],
+          [
+            98.678,
+            3.6215
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-011",
+        "nama_ruas": "Ekspansi Transmisi Medan Denai - Tembung (IPA Denai - Simpang Aksara)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 400,
+        "material": "Steel / Baja",
+        "h_elipsoid_m": 10.126,
+        "elevasi_elipsoid_m": 10.126,
+        "undulasi_geoid_m": -11.774,
+        "h_hulu_m": 24.2,
+        "h_hilir_m": 19.6,
+        "elevasi_ortometrik_m": 21.9,
+        "status": "Aktif",
+        "kecamatan": "Medan Denai",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 35.974,
+        "elevasi_hilir_m": 31.374,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 4067.51
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.724,
+            3.568
+          ],
+          [
+            98.7192,
+            3.5795
+          ],
+          [
+            98.7128,
+            3.5902
+          ],
+          [
+            98.7055,
+            3.5995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-012",
+        "nama_ruas": "Rehabilitasi Jl. Gatot Subroto Timur (Sei Sikambing - Pompa Petisah)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 450,
+        "material": "HDPE",
+        "h_elipsoid_m": 12.514,
+        "elevasi_elipsoid_m": 12.514,
+        "undulasi_geoid_m": -11.786,
+        "h_hulu_m": 25.4,
+        "h_hilir_m": 23.2,
+        "elevasi_ortometrik_m": 24.3,
+        "status": "Aktif",
+        "kecamatan": "Medan Petisah",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 37.186,
+        "elevasi_hilir_m": 34.986,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 1688.89
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6505,
+            3.591
+          ],
+          [
+            98.6558,
+            3.592
+          ],
+          [
+            98.6608,
+            3.5928
+          ],
+          [
+            98.6655,
+            3.5935
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-013",
+        "nama_ruas": "Interkoneksi Jl. Brigjen Katamso Utara (Kampung Baru - Menara Air)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 400,
+        "material": "HDPE",
+        "h_elipsoid_m": 13.486,
+        "elevasi_elipsoid_m": 13.486,
+        "undulasi_geoid_m": -11.714,
+        "h_hulu_m": 27.8,
+        "h_hilir_m": 22.6,
+        "elevasi_ortometrik_m": 25.2,
+        "status": "Aktif",
+        "kecamatan": "Medan Maimun",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 39.514,
+        "elevasi_hilir_m": 34.314,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 3507.04
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6845,
+            3.5565
+          ],
+          [
+            98.6836,
+            3.5672
+          ],
+          [
+            98.6822,
+            3.5778
+          ],
+          [
+            98.6808,
+            3.588
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-014",
+        "nama_ruas": "Ring Main Selatan Jl. AH Nasution Timur (Reservoir Amplas - Kampung Baru)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 350,
+        "material": "HDPE",
+        "h_elipsoid_m": 16.524,
+        "elevasi_elipsoid_m": 16.524,
+        "undulasi_geoid_m": -11.626,
+        "h_hulu_m": 28.5,
+        "h_hilir_m": 27.8,
+        "elevasi_ortometrik_m": 28.15,
+        "status": "Aktif",
+        "kecamatan": "Medan Amplas",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 40.126,
+        "elevasi_hilir_m": 39.426,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 2753.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.705,
+            3.5425
+          ],
+          [
+            98.6982,
+            3.5475
+          ],
+          [
+            98.6912,
+            3.5522
+          ],
+          [
+            98.6845,
+            3.5565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-015",
+        "nama_ruas": "Ekspansi Ring Road Gagak Hitam (Simpang Pos - Reservoir Sunggal)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 400,
+        "material": "HDPE",
+        "h_elipsoid_m": 19.131,
+        "elevasi_elipsoid_m": 19.131,
+        "undulasi_geoid_m": -11.669,
+        "h_hulu_m": 31.2,
+        "h_hilir_m": 30.4,
+        "elevasi_ortometrik_m": 30.8,
+        "status": "Aktif",
+        "kecamatan": "Medan Selayang",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 42.869,
+        "elevasi_hilir_m": 42.069,
+        "zona_elevasi": "Tinggi (Hulu / >25 m)",
+        "panjang_utm_m": 5650.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6575,
+            3.5485
+          ],
+          [
+            98.6458,
+            3.5548
+          ],
+          [
+            98.6345,
+            3.5625
+          ],
+          [
+            98.6305,
+            3.5742
+          ],
+          [
+            98.6275,
+            3.5855
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-016",
+        "nama_ruas": "Distribusi Jl. Kapten Sumarsono - Helvetia (Sei Sikambing - Pulo Brayan)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 300,
+        "material": "PVC SNI",
+        "h_elipsoid_m": 9.24,
+        "elevasi_elipsoid_m": 9.24,
+        "undulasi_geoid_m": -11.86,
+        "h_hulu_m": 25.4,
+        "h_hilir_m": 16.8,
+        "elevasi_ortometrik_m": 21.1,
+        "status": "Aktif",
+        "kecamatan": "Medan Helvetia",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 37.26,
+        "elevasi_hilir_m": 28.66,
+        "zona_elevasi": "Menengah (15–25 m)",
+        "panjang_utm_m": 5330.24
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.6505,
+            3.591
+          ],
+          [
+            98.6512,
+            3.6048
+          ],
+          [
+            98.6565,
+            3.6155
+          ],
+          [
+            98.6675,
+            3.6192
+          ],
+          [
+            98.678,
+            3.6215
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-017",
+        "nama_ruas": "Ekspansi Transmisi Utara Jl. Marelan Raya (Pulo Brayan - Pompa Marelan)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 350,
+        "material": "HDPE",
+        "h_elipsoid_m": 0.565,
+        "elevasi_elipsoid_m": 0.565,
+        "undulasi_geoid_m": -12.035,
+        "h_hulu_m": 16.8,
+        "h_hilir_m": 8.4,
+        "elevasi_ortometrik_m": 12.6,
+        "status": "Aktif",
+        "kecamatan": "Medan Marelan",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 28.835,
+        "elevasi_hilir_m": 20.435,
+        "zona_elevasi": "Rendah (Pesisir / <15 m)",
+        "panjang_utm_m": 6766.75
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.678,
+            3.6215
+          ],
+          [
+            98.6742,
+            3.6385
+          ],
+          [
+            98.6685,
+            3.6565
+          ],
+          [
+            98.6632,
+            3.6688
+          ],
+          [
+            98.659,
+            3.6795
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_pipa": "P-MDN-018",
+        "nama_ruas": "Ekspansi Pesisir Medan Labuhan - Belawan (Pompa Marelan - Reservoir Labuhan)",
+        "era_data": "2020-an (GPS WGS84)",
+        "datum_asal": "WGS84 (EPSG:4326)",
+        "datum_sekarang": "WGS84 (EPSG:4326)",
+        "diameter_mm": 300,
+        "material": "PVC SNI",
+        "h_elipsoid_m": -6.136,
+        "elevasi_elipsoid_m": -6.136,
+        "undulasi_geoid_m": -12.236,
+        "h_hulu_m": 8.4,
+        "h_hilir_m": 3.8,
+        "elevasi_ortometrik_m": 6.1,
+        "status": "Uji Tekanan",
+        "kecamatan": "Medan Labuhan",
+        "pergeseran_datum_m": 0.0,
+        "elevasi_hulu_m": 20.636,
+        "elevasi_hilir_m": 16.036,
+        "zona_elevasi": "Rendah (Pesisir / <15 m)",
+        "panjang_utm_m": 5495.37
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.659,
+            3.6795
+          ],
+          [
+            98.6648,
+            3.6942
+          ],
+          [
+            98.6708,
+            3.7105
+          ],
+          [
+            98.6765,
+            3.726
+          ]
+        ]
+      }
+    }
+  ]
+}

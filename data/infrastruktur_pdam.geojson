@@ -1,0 +1,258 @@
+{
+  "type": "FeatureCollection",
+  "name": "infrastruktur_pdam_tirtanadi_medan",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-01",
+        "nama": "IPA Sunggal",
+        "tipe": "IPA",
+        "kapasitas": "2.500 L/detik",
+        "kecamatan": "Medan Sunggal",
+        "h_elipsoid_m": 21.085,
+        "undulasi_geoid_m": -11.715,
+        "elevasi_ortometrik_m": 32.8,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6135,
+          3.5785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-02",
+        "nama": "IPA Deli Tua",
+        "tipe": "IPA",
+        "kapasitas": "1.400 L/detik",
+        "kecamatan": "Medan Johor",
+        "h_elipsoid_m": 30.013,
+        "undulasi_geoid_m": -11.487,
+        "elevasi_ortometrik_m": 41.5,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6795,
+          3.5165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-03",
+        "nama": "IPA Tirta Deli / Medan Denai",
+        "tipe": "IPA",
+        "kapasitas": "500 L/detik",
+        "kecamatan": "Medan Denai",
+        "h_elipsoid_m": 12.489,
+        "undulasi_geoid_m": -11.711,
+        "elevasi_ortometrik_m": 24.2,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.724,
+          3.568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-04",
+        "nama": "Menara Air Tirtanadi",
+        "tipe": "Menara Air",
+        "kapasitas": "1.200 m³",
+        "kecamatan": "Medan Kota",
+        "h_elipsoid_m": 10.823,
+        "undulasi_geoid_m": -11.777,
+        "elevasi_ortometrik_m": 22.6,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6808,
+          3.588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-05",
+        "nama": "Reservoir Utama Sunggal",
+        "tipe": "Reservoir",
+        "kapasitas": "12.000 m³",
+        "kecamatan": "Medan Sunggal",
+        "h_elipsoid_m": 18.652,
+        "undulasi_geoid_m": -11.748,
+        "elevasi_ortometrik_m": 30.4,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6275,
+          3.5855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-06",
+        "nama": "Reservoir Medan Amplas",
+        "tipe": "Reservoir",
+        "kapasitas": "8.000 m³",
+        "kecamatan": "Medan Amplas",
+        "h_elipsoid_m": 16.899,
+        "undulasi_geoid_m": -11.601,
+        "elevasi_ortometrik_m": 28.5,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.705,
+          3.5425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-07",
+        "nama": "Valve Utama Simpang Pos Padang Bulan",
+        "tipe": "Valve Utama",
+        "kapasitas": "DN 500 mm",
+        "kecamatan": "Medan Johor",
+        "h_elipsoid_m": 19.591,
+        "undulasi_geoid_m": -11.609,
+        "elevasi_ortometrik_m": 31.2,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6575,
+          3.5485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-08",
+        "nama": "Valve Distribusi Sei Sikambing / Gatot Subroto",
+        "tipe": "Valve Utama",
+        "kapasitas": "DN 450 mm",
+        "kecamatan": "Medan Helvetia",
+        "h_elipsoid_m": 13.622,
+        "undulasi_geoid_m": -11.778,
+        "elevasi_ortometrik_m": 25.4,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6505,
+          3.591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-09",
+        "nama": "Pompa Booster Medan Petisah",
+        "tipe": "Pompa Booster",
+        "kapasitas": "450 L/detik",
+        "kecamatan": "Medan Petisah",
+        "h_elipsoid_m": 11.406,
+        "undulasi_geoid_m": -11.794,
+        "elevasi_ortometrik_m": 23.2,
+        "status": "Siaga Puncak"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6655,
+          3.5935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-10",
+        "nama": "Pompa Booster Pulo Brayan / Medan Timur",
+        "tipe": "Pompa Booster",
+        "kapasitas": "400 L/detik",
+        "kecamatan": "Medan Timur",
+        "h_elipsoid_m": 4.889,
+        "undulasi_geoid_m": -11.911,
+        "elevasi_ortometrik_m": 16.8,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.678,
+          3.6215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-11",
+        "nama": "Pompa Booster Medan Marelan",
+        "tipe": "Pompa Booster",
+        "kapasitas": "350 L/detik",
+        "kecamatan": "Medan Marelan",
+        "h_elipsoid_m": -3.74,
+        "undulasi_geoid_m": -12.14,
+        "elevasi_ortometrik_m": 8.4,
+        "status": "Siaga Puncak"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.659,
+          3.6795
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_infra": "INF-12",
+        "nama": "Reservoir & Valve Medan Labuhan / Belawan",
+        "tipe": "Reservoir",
+        "kapasitas": "6.000 m³",
+        "kecamatan": "Medan Labuhan",
+        "h_elipsoid_m": -8.534,
+        "undulasi_geoid_m": -12.334,
+        "elevasi_ortometrik_m": 3.8,
+        "status": "Operasional"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6765,
+          3.726
+        ]
+      }
+    }
+  ]
+}

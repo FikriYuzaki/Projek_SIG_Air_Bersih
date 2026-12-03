@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Sistem Informasi Geografis (SIG) Web interaktif pemetaan jaringan air bersih PDAM Tirtanadi Kota Medan (SDG 6) dengan integrasi datum ID74 ke WGS84 dan elevasi ortometrik."
+  />
+  <title>SIG Web SDG 6 — Jaringan Air Bersih PDAM Tirtanadi Kota Medan</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6.5C16 6.5 9.5 14 9.5 19a6.5 6.5 0 0 0 13 0c0-5-6.5-12.5-6.5-12.5Z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Editorial Modern Typography (Space Grotesk + DM Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Application Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#map">Langsung ke Peta Interaktif</a>
+
+  <!-- Floating Glass Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-aurora" aria-hidden="true"></div>
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M14 2.5C14 2.5 5.5 11.4 5.5 17.2C5.5 21.8944 9.30558 25.7 14 25.7C18.6944 25.7 22.5 21.8944 22.5 17.2C22.5 11.4 14 2.5 14 2.5Z"
+              fill="url(#waterGrad)"
+            />
+            <path
+              d="M10.2 17.8C10.2 19.9 11.9 21.6 14 21.6"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-opacity="0.85"
+            />
+            <defs>
+              <linearGradient id="waterGrad" x1="5.5" y1="2.5" x2="22.5" y2="25.7" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06b6d4" />
+                <stop offset="1" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-badges">
+            <span class="badge badge-sdg">SDG 6 · Air Bersih</span>
+            <span class="badge badge-crs">UTM 47N · EPSG:32647</span>
+          </div>
+          <h1 class="brand-title">Jaringan Air Bersih PDAM Tirtanadi Medan</h1>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Kontrol aksi peta">
+        <button
+          type="button"
+          id="btnTogglePanel"
+          class="btn btn-ghost btn-mobile-panel"
+          aria-controls="controlPanel"
+          aria-expanded="false"
+        >
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5h14M3 10h10M3 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Filter &amp; QA</span>
+        </button>
+
+        <button type="button" id="btnLocate" class="btn btn-surface" title="Temukan lokasi Anda di peta">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.8" />
+            <path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Lokasi Saya</span>
+        </button>
+
+        <button
+          type="button"
+          id="btnMeasure"
+          class="btn btn-surface"
+          aria-pressed="false"
+          title="Ukur panjang segmen pipa di peta"
+        >
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 14.5L14.5 3L17 5.5L5.5 17L3 14.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M8 9.5l1.5 1.5M10.8 6.7l1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Ukur Panjang</span>
+        </button>
+
+        <button
+          type="button"
+          id="btnCompareId74"
+          class="btn btn-primary"
+          aria-pressed="false"
+          title="Aktifkan layer ID74 Raw dan zoom ke koridor pergeseran ~25 meter"
+        >
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 7h14M13 3l4 4-4 4M17 13H3M7 9l-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Bandingkan ID74</span>
+        </button>
+
+        <button type="button" id="btnReset" class="btn btn-ghost" title="Bersihkan pengukuran dan kembalikan tampilan awal">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7L4 8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 4.5v3.7h3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Bersihkan</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero Map Workspace -->
+    <section class="map-workspace" aria-label="Kanvas Peta Interaktif Jaringan Air Bersih">
+      <div class="map-stage">
+        <!-- Leaflet Map Canvas -->
+        <div
+          id="map"
+          class="map-canvas"
+          role="region"
+          aria-label="Peta interaktif jaringan pipa air bersih PDAM Tirtanadi Kota Medan"
+        ></div>
+
+        <!-- Non-blocking Floating Status Toast -->
+        <div id="mapToast" class="map-toast" role="status" aria-live="polite" hidden>
+          <span class="toast-dot" aria-hidden="true"></span>
+          <span id="mapToastText"></span>
+          <button type="button" id="btnCloseToast" class="toast-close" aria-label="Tutup notifikasi">&times;</button>
+        </div>
+
+        <!-- Measure Mode HUD -->
+        <div id="measureHud" class="measure-hud" role="status" aria-live="polite" hidden>
+          <div class="measure-hud-info">
+            <span class="measure-pulse" aria-hidden="true"></span>
+            <div>
+              <strong class="measure-title">Mode Ukur Aktif</strong>
+              <p class="measure-meta">
+                Klik titik pada peta · <span id="measurePointsCount">0 titik</span> ·
+                <strong id="measureTotalDistance">0 m</strong>
+              </p>
+            </div>
+          </div>
+          <div class="measure-hud-actions">
+            <button type="button" id="btnMeasureUndo" class="btn-chip">Urungkan</button>
+            <button type="button" id="btnMeasureDone" class="btn-chip btn-chip-primary">Selesai</button>
+          </div>
+        </div>
+
+        <!-- Mobile Backdrop for Floating Drawer -->
+        <div id="panelBackdrop" class="panel-backdrop" hidden></div>
+
+        <!-- Left Floating Glass Control Panel -->
+        <aside
+          id="controlPanel"
+          class="control-panel glass-panel"
+          role="region"
+          aria-label="Panel filter jaringan, ringkasan metrik geodesi, dan profil elevasi"
+        >
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">KONTROL ANALISIS SIG</p>
+              <h2 class="panel-title">Filter &amp; Metrik Geodesi</h2>
+            </div>
+            <div class="panel-header-actions">
+              <button
+                type="button"
+                id="btnCollapseDesktop"
+                class="icon-btn"
+                aria-label="Perkecil atau tampilkan panel kontrol"
+                aria-expanded="true"
+                title="Sembunyikan/Tampilkan panel"
+              >
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M12.5 5.5L8 10l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="btnCloseMobilePanel"
+                class="icon-btn btn-mobile-only"
+                aria-label="Tutup panel filter"
+              >
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <!-- 1. Filter Interaktif Jaringan -->
+            <section class="panel-section" aria-labelledby="headingFilter">
+              <div class="section-row">
+                <h3 id="headingFilter" class="section-subtitle">Filter Jaringan Pipa</h3>
+                <span id="pipeCountBadge" class="count-pill">Memuat...</span>
+              </div>
+
+              <div class="filter-grid">
+                <div class="form-field">
+                  <label for="filterEra">Era Data Jaringan</label>
+                  <select id="filterEra" class="select-input">
+                    <option value="all">Semua Era Data</option>
+                    <option value="1990">1990-an (Tertransformasi)</option>
+                    <option value="2020">2020-an (GPS WGS84)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="filterStatus">Status Operasional</label>
+                  <select id="filterStatus" class="select-input">
+                    <option value="all">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Rehabilitasi">Rehabilitasi</option>
+                    <option value="Prioritas Penggantian">Prioritas Penggantian</option>
+                    <option value="Uji Tekanan">Uji Tekanan</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="symbologyMode">Mode Simbologi Garis</label>
+                  <select id="symbologyMode" class="select-input">
+                    <option value="era">Berdasarkan Era Data</option>
+                    <option value="elevasi">Berdasarkan Zona Elevasi Ortometrik</option>
+                    <option value="diameter">Berdasarkan Diameter Pipa</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Ringkasan Metrik Geodesi & QA -->
+            <section class="panel-section" aria-labelledby="headingKpi">
+              <div class="section-row">
+                <h3 id="headingKpi" class="section-subtitle">Ringkasan Metrik Geodesi</h3>
+                <span id="qaOverallBadge" class="status-pill status-neutral">QA</span>
+              </div>
+
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span class="kpi-label">CE90 Horizontal</span>
+                  <strong id="kpiCe90" class="kpi-value">Memuat...</strong>
+                  <span id="kpiCe90Sub" class="kpi-sub">Pasca-transformasi WGS84</span>
+                </article>
+
+                <article class="kpi-card">
+                  <span class="kpi-label">LE90 Vertikal</span>
+                  <strong id="kpiLe90" class="kpi-value">Memuat...</strong>
+                  <span id="kpiLe90Sub" class="kpi-sub">Elevasi H = h &minus; N</span>
+                </article>
+
+                <article class="kpi-card kpi-card-amber">
+                  <span class="kpi-label">Pergeseran ID74 &rarr; WGS84</span>
+                  <strong id="kpiShift" class="kpi-value">Memuat...</strong>
+                  <span id="kpiShiftSub" class="kpi-sub">Koreksi datum 1990-an</span>
+                </article>
+
+                <article class="kpi-card kpi-card-emerald">
+                  <span class="kpi-label">Audit 7 Dimensi</span>
+                  <strong id="kpiAudit" class="kpi-value">Memuat...</strong>
+                  <span id="kpiAuditSub" class="kpi-sub">Kelengkapan &amp; topologi</span>
+                </article>
+              </div>
+            </section>
+
+            <!-- 3. Profil Elevasi Ortometrik & Navigasi Cepat -->
+            <section class="panel-section" aria-labelledby="headingElevation">
+              <div class="section-row">
+                <h3 id="headingElevation" class="section-subtitle">Profil Elevasi (H = h &minus; N)</h3>
+                <span id="elevRangeBadge" class="count-pill">Hulu &rarr; Hilir</span>
+              </div>
+
+              <div class="elevation-summary-card">
+                <div class="elevation-gradient-bar" aria-hidden="true"></div>
+                <div class="elevation-stops">
+                  <div>
+                    <span class="stop-label">Hulu (Deli Tua / Sunggal)</span>
+                    <strong id="elevMax" class="stop-value">Memuat...</strong>
+                  </div>
+                  <div class="stop-right">
+                    <span class="stop-label">Hilir (Medan Belawan)</span>
+                    <strong id="elevMin" class="stop-value">Memuat...</strong>
+                  </div>
+                </div>
+              </div>
+
+              <p class="list-caption">Klik infrastruktur PDAM untuk fokus lokasi:</p>
+              <ul id="infraQuickList" class="infra-list" aria-label="Daftar infrastruktur utama PDAM Tirtanadi">
+                <li class="infra-empty">Memuat data infrastruktur PDAM...</li>
+              </ul>
+            </section>
+          </div>
+        </aside>
+
+        <!-- Re-open Panel Floating Pill (Desktop when collapsed) -->
+        <button
+          type="button"
+          id="btnExpandDesktop"
+          class="expand-panel-btn glass-panel"
+          aria-controls="controlPanel"
+          aria-expanded="false"
+          hidden
+        >
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7.5 5.5L12 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Panel Kontrol</span>
+        </button>
+
+        <!-- Floating Interactive Map Legend -->
+        <aside
+          id="mapLegend"
+          class="map-legend glass-panel"
+          role="region"
+          aria-label="Legenda simbol peta jaringan air bersih"
+        >
+          <button
+            type="button"
+            id="btnToggleLegend"
+            class="legend-toggle"
+            aria-controls="legendContent"
+            aria-expanded="true"
+          >
+            <span class="legend-heading">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 6h14M3 10h14M3 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              Legenda Peta
+            </span>
+            <svg class="legend-chevron icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5.5 8l4.5 4.5L14.5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div id="legendContent" class="legend-content">
+            <!-- Dynamic Pipe Symbology Items -->
+            <div class="legend-group">
+              <p id="legendPipeTitle" class="legend-group-title">Jaringan Pipa WGS84 (Berdasarkan Era)</p>
+              <ul id="legendPipeList" class="legend-list">
+                <li>
+                  <span class="legend-line line-blue" aria-hidden="true"></span>
+                  <span>Pipa 1990-an (Tertransformasi WGS84)</span>
+                </li>
+                <li>
+                  <span class="legend-line line-cyan" aria-hidden="true"></span>
+                  <span>Pipa 2020-an (Survei GPS WGS84)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="legend-group">
+              <p class="legend-group-title">Perbandingan Datum &amp; Kontrol</p>
+              <ul class="legend-list">
+                <li>
+                  <span class="legend-line line-amber-dashed" aria-hidden="true"></span>
+                  <span>Pipa 1990-an ID74 Raw (Pergeseran ~25 m)</span>
+                </li>
+                <li>
+                  <span class="legend-diamond" aria-hidden="true"></span>
+                  <span>Titik Kontrol GCP &amp; Elevasi</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="legend-group">
+              <p class="legend-group-title">Infrastruktur PDAM Tirtanadi</p>
+              <ul class="legend-list legend-infra-grid">
+                <li><span class="legend-dot dot-ipa" aria-hidden="true"></span> IPA</li>
+                <li><span class="legend-dot dot-reservoir" aria-hidden="true"></span> Reservoir</li>
+                <li><span class="legend-dot dot-pompa" aria-hidden="true"></span> Pompa Booster</li>
+                <li><span class="legend-dot dot-valve" aria-hidden="true"></span> Valve Utama</li>
+                <li><span class="legend-dot dot-menara" aria-hidden="true"></span> Menara Air</li>
+              </ul>
+            </div>
+
+            <p class="legend-source">
+              Proyeksi analisis: UTM 47N (EPSG:32647) &middot; PDAM Tirtanadi Medan &middot; SDG 6
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Editorial Analytics Section (Bento Layout) -->
+    <section class="analytics-section" aria-labelledby="analyticsHeading">
+      <div class="analytics-container">
+        <div class="analytics-header">
+          <div>
+            <p class="section-kicker">EVALUASI KUALITAS DATA GEODESI &middot; SDG 6</p>
+            <h2 id="analyticsHeading" class="analytics-title">
+              Validasi Transformasi Datum ID74 &rarr; WGS84 &amp; Profil Gravitasi Medan
+            </h2>
+          </div>
+          <p class="analytics-lead">
+            Integrasi jaringan pipa era 1990-an (datum ID74 / GRS67) dengan survei GPS modern (WGS84 / SRGI2013)
+            serta konversi tinggi ortometrik <em>H = h &minus; N</em> untuk mendukung keandalan distribusi air bersih
+            PDAM Tirtanadi Kota Medan.
+          </p>
+        </div>
+
+        <!-- Bento Row 1: QA Comparison Table + Methodology Card -->
+        <div class="bento-grid-primary">
+          <!-- Card 1: Before vs After Datum Transformation Table -->
+          <article class="bento-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">UJI AKURASI HORIZONTAL &amp; VERTIKAL</span>
+                <h3 class="card-title">Sebelum vs Sesudah Transformasi Datum</h3>
+              </div>
+              <span id="tableStatusBadge" class="status-pill status-neutral">Memuat...</span>
+            </div>
+
+            <div class="table-scroll" role="region" aria-label="Tabel perbandingan akurasi horizontal sebelum dan sesudah transformasi datum" tabindex="0">
+              <table class="qa-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Kondisi Datum</th>
+                    <th scope="col">RMSE<sub>x</sub> (m)</th>
+                    <th scope="col">RMSE<sub>y</sub> (m)</th>
+                    <th scope="col">RMSE<sub>2D</sub> (m)</th>
+                    <th scope="col">CE90 (m)</th>
+                    <th scope="col">Rasio |mean|/RMSE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-before">
+                    <td>
+                      <span class="row-tag tag-amber">Sebelum</span>
+                      <strong>ID74 Raw vs WGS84</strong>
+                    </td>
+                    <td id="qaBeforeRmseX">Memuat...</td>
+                    <td id="qaBeforeRmseY">Memuat...</td>
+                    <td id="qaBeforeRmse2d">Memuat...</td>
+                    <td id="qaBeforeCe90">Memuat...</td>
+                    <td id="qaBeforeBias">Memuat...</td>
+                  </tr>
+                  <tr class="row-after">
+                    <td>
+                      <span class="row-tag tag-emerald">Sesudah</span>
+                      <strong>Konsisten WGS84</strong>
+                    </td>
+                    <td id="qaAfterRmseX">Memuat...</td>
+                    <td id="qaAfterRmseY">Memuat...</td>
+                    <td id="qaAfterRmse2d">Memuat...</td>
+                    <td id="qaAfterCe90">Memuat...</td>
+                    <td id="qaAfterBias">Memuat...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Secondary Metrics Strip: Vertical + Topology + Network -->
+            <div class="qa-strip">
+              <div class="qa-strip-item">
+                <span class="qa-strip-label">Akurasi Vertikal (LE90)</span>
+                <strong id="qaVertSummary">Memuat...</strong>
+              </div>
+              <div class="qa-strip-item">
+                <span class="qa-strip-label">Topologi Jaringan</span>
+                <strong id="qaTopoSummary">Memuat...</strong>
+              </div>
+              <div class="qa-strip-item">
+                <span class="qa-strip-label">Total Jaringan Terpetakan</span>
+                <strong id="qaNetSummary">Memuat...</strong>
+              </div>
+              <div class="qa-strip-item">
+                <span class="qa-strip-label">Toleransi Skala 1:2.500</span>
+                <strong id="qaTolSummary">Memuat...</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Geodesy Methodology & Documentation Links -->
+          <article class="bento-card bento-card-method">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">METODOLOGI GEODESI</span>
+                <h3 class="card-title">Strategi Integrasi &amp; Referensi</h3>
+              </div>
+            </div>
+
+            <div class="method-list">
+              <div class="method-item">
+                <span class="method-num">01</span>
+                <div>
+                  <h4>Transformasi Datum ID74 &rarr; WGS84 &amp; UTM 47N</h4>
+                  <p>
+                    Menghilangkan pergeseran sistematis ~25 m antara arsip 1990-an (<code>EPSG:4238</code>) dan
+                    GPS modern (<code>EPSG:4326</code>), lalu diproyeksikan ke <code>EPSG:32647</code> untuk panjang metrik akurat.
+                  </p>
+                </div>
+              </div>
+
+              <div class="method-item">
+                <span class="method-num">02</span>
+                <div>
+                  <h4>Ketinggian Ortometrik (H = h &minus; N)</h4>
+                  <p>
+                    Tinggi elipsoid GPS (<em>h</em>) dikoreksi undulasi geoid lokal (<em>N</em>, EGM2008/INAGEOID)
+                    sehingga gradien aliran gravitasi hulu-hilir Medan sesuai muka laut rata-rata.
+                  </p>
+                </div>
+              </div>
+
+              <div class="method-item">
+                <span class="method-num">03</span>
+                <div>
+                  <h4>Penyelarasan Topologi &amp; Audit 7 Dimensi</h4>
+                  <p>
+                    Verifikasi 0 <em>gap</em>, 0 <em>overshoot/undershoot</em>, dan 0 duplikasi pada sambungan
+                    pipa lama dan baru, disertai audit kualitas berbobot 7 dimensi.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-links">
+              <a
+                class="doc-link-btn doc-link-primary"
+                href="docs/laporan-integrasi-sdg6.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 3.5h6.5L15.5 7.5V16.5H5V3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  <path d="M11 3.5V8h4.5M7.5 11.5h5M7.5 14h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>Baca Laporan Integrasi SDG 6</span>
+              </a>
+              <a
+                class="doc-link-btn doc-link-outline"
+                href="https://github.com/FikriYuzaki/Projek_SIG_Air_Bersih"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 2.5a7.5 7.5 0 0 0-2.37 14.62c.38.07.52-.16.52-.36v-1.28c-2.1.46-2.54-1.01-2.54-1.01-.34-.88-.84-1.11-.84-1.11-.69-.47.05-.46.05-.46.76.05 1.16.78 1.16.78.68 1.16 1.78.83 2.21.63.07-.49.26-.83.48-1.02-1.68-.19-3.44-.84-3.44-3.73 0-.82.3-1.5.78-2.03-.08-.19-.34-.96.07-2 0 0 .64-.2 2.08.78a7.2 7.2 0 0 1 3.78 0c1.44-.98 2.08-.78 2.08-.78.41 1.04.15 1.81.07 2 .49.53.78 1.21.78 2.03 0 2.9-1.77 3.54-3.45 3.72.27.24.51.7.51 1.42v2.1c0 .2.14.44.52.36A7.5 7.5 0 0 0 10 2.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Repositori GitHub</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 2: Elevation Gravity Profile Visual -->
+        <article class="bento-card bento-card-profile">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">PROFIL TOPOGRAFI ALIRAN GRAVITASI</span>
+              <h3 class="card-title">Distribusi Elevasi Ortometrik Infrastruktur &amp; Jalur Utama Medan</h3>
+            </div>
+            <span class="badge badge-crs">Datum Vertikal: Geoid EGM2008 / INAGEOID</span>
+          </div>
+          <div id="elevationChart" class="elevation-chart" aria-label="Grafik perbandingan elevasi ortometrik infrastruktur PDAM Tirtanadi">
+            <p class="chart-loading">Memuat profil elevasi jaringan...</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <strong class="footer-brand">SIG Web SDG 6 &mdash; PDAM Tirtanadi Kota Medan</strong>
+        <p class="footer-meta">
+          Penyusun: M. Fikri Ramadhan Sembiring (241712027) &middot; Dosen Pengampu: Dr. Syahriol Sitorus, M.IT
+        </p>
+      </div>
+      <div class="footer-right">
+        <span>Sistem Referensi: WGS84 (EPSG:4326) &amp; UTM 47N (EPSG:32647)</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="docs/laporan-integrasi-sdg6.md" target="_blank" rel="noopener noreferrer">Dokumentasi Teknis</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/FikriYuzaki/Projek_SIG_Air_Bersih" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
